@@ -1,0 +1,188 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المقامات الصوتية في تلاوة القرآن الكريم</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#123d33;--green2:#1f5a4a;--gold:#b8975a;--gold-soft:#e6d6ac;--cream:#f6f0e1;--card:#fdfaf1;--ink:#22302b;--muted:#6b7269;--far:#a4653a;--third:#4d6f8f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tajawal,"Noto Naskh Arabic",Tahoma,sans-serif;background:var(--cream);color:var(--ink);line-height:1.8}
+header{background:var(--green);color:var(--cream);text-align:center;padding:32px 16px 26px;border-bottom:4px solid var(--gold);
+ background-image:radial-gradient(circle at 1px 1px,rgba(184,151,90,.28) 1.2px,transparent 0);background-size:22px 22px}
+h1,h2,h3{font-family:Amiri,"Noto Naskh Arabic",serif;line-height:1.5}
+h1{font-size:clamp(1.6rem,5vw,2.4rem)}
+header p{color:var(--gold-soft)}
+main{max-width:960px;margin:auto;padding:18px 16px 40px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tab{background:var(--card);border:1px solid var(--gold-soft);border-radius:14px;padding:8px 4px;color:var(--green)}
+.tab b{display:block;font-family:Amiri,serif;font-size:1.25rem}
+.tab small{color:var(--muted);font-size:.75rem;display:block}
+.tab[aria-selected=true]{background:var(--green);border-color:var(--gold);color:var(--cream)}
+.tab[aria-selected=true] small{color:var(--gold-soft)}
+.panel{background:var(--card);border:1px solid var(--gold);border-radius:18px;padding:20px 16px}
+h2{color:var(--green);font-size:1.9rem;text-align:center}
+.variants{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.var{border:1px solid var(--green2);background:transparent;color:var(--green2);border-radius:99px;padding:4px 16px}
+.var[aria-pressed=true]{background:var(--green2);color:var(--cream)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0}
+.box{border:1px solid var(--gold-soft);border-radius:12px;padding:12px 14px;background:#fffdf7}
+h3{color:var(--green2);font-size:1.2rem;border-bottom:1px solid var(--gold-soft);margin-bottom:8px}
+.chip{display:inline-block;background:var(--cream);border:1px solid var(--gold);border-radius:99px;padding:1px 12px;margin:2px}
+.jins{border-inline-start:4px solid var(--green2);padding-inline-start:10px;margin-bottom:8px}
+.jins:nth-of-type(2){border-color:var(--far)}
+.jins:nth-of-type(3){border-color:var(--third)}
+.jins small{color:var(--muted);display:block}
+.scroll{overflow-x:auto;border:1px solid var(--gold-soft);border-radius:12px;background:#fffdf7;direction:rtl}
+svg{display:block;width:100%;min-width:640px;height:auto;font-family:Tajawal,Tahoma,sans-serif;direction:ltr}
+.hint{font-size:.82rem;color:var(--muted);text-align:center}
+.play{display:block;margin:12px auto;background:var(--gold);border:0;border-radius:99px;padding:8px 26px;color:#1d2a24;font-weight:700}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:center;font-size:.92rem}
+th,td{border:1px solid var(--gold-soft);padding:6px 8px;white-space:nowrap}
+th{background:var(--green);color:var(--cream)}
+.note{margin-top:12px;background:var(--cream);border-radius:10px;padding:10px 14px;font-size:.92rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 16px 28px;max-width:720px;margin:auto}
+circle.n{transition:r .15s}
+circle.n.on{r:15;fill:var(--gold)}
+@media(max-width:560px){.tabs{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>المقامات الصوتية في تلاوة القرآن الكريم</h1>
+  <p>الأجناس والسلالم والمسافات ودرجات الارتكاز</p>
+</header>
+<main>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <section class="panel" id="panel" role="tabpanel"></section>
+</main>
+<footer>
+  الدرجات المذكورة تصويرية نسبية: يختار القارئ طبقة صوته، وتبقى المسافات هي التي تميّز المقام.
+  المقامات وسيلة لتحسين الصوت، وأحكام التجويد مقدَّمة عليها دائماً. تتعدد المدارس في بعض التسميات والفروع، والتلقي من شيخ متقن هو الأصل.
+</footer>
+
+<script>
+// المواضع بأرباع التون انطلاقاً من Do = 0
+const N={"-4":"Si♭","0":"Do","4":"Ré","6":"Mi♭","7":"Mi ½♭","10":"Fa","12":"Fa♯","14":"Sol","16":"La♭","18":"La","20":"Si♭","21":"Si ½♭","22":"Si","24":"Do","26":"Ré♭","28":"Ré","31":"Mi ½♭","32":"Mi","34":"Fa"};
+
+// v(الاسم, المواضع, العوارض, الأجناس[اسم، من، إلى], ملاحظة, خيارات)
+const v=(name,p,acc,j,note,o={})=>({name,p,acc,j,note,...o});
+
+const M=[
+{name:"النهاوند",hint:"خشوع ورقّة",v:[
+ v("النهاوند الكردي",[0,4,6,10,14,16,20,24],["Mi♭","La♭","Si♭"],[["نهاوند",0,4],["كُرد",4,7]],"جنسه الفرعي كرد على Sol."),
+ v("النهاوند الحجازي",[0,4,6,10,14,16,22,24],["Mi♭","La♭","(Si طبيعية)"],[["نهاوند",0,4],["حجاز",4,7]],"تظهر مسافة تون ونصف بين La♭ وSi الطبيعية.")]},
+{name:"الرست",hint:"وقار وثبات",v:[
+ v("الرست الأصلي",[0,4,7,10,14,18,21,24],["Mi ½♭","Si ½♭"],[["راست",0,4],["راست",4,7]],"جنسان متماثلان: على الراست ثم على Sol."),
+ v("الرست بفرع نهاوند",[0,4,7,10,14,18,20,24],["Mi ½♭","Si♭"],[["راست",0,4],["نهاوند",4,7]],"يكثر استعماله في الهبوط.")]},
+{name:"البياتي",hint:"سهولة وانسياب",v:[
+ v("البياتي بفرع رست",[4,7,10,14,18,21,24,28],["Mi ½♭","Si ½♭"],[["بياتي",0,3],["راست",3,7]],"جنسه الفرعي راست على Sol."),
+ v("البياتي بفرع نهاوند",[4,7,10,14,18,20,24,28],["Mi ½♭","Si♭"],[["بياتي",0,3],["نهاوند",3,7]],"جنسه الفرعي نهاوند على Sol.")]},
+{name:"الكرد",hint:"لين وشجن",v:[
+ v("الكرد",[4,6,10,14,18,20,24,28],["Mi♭","Si♭"],[["كُرد",0,3],["نهاوند",3,7]],"يبدأ بنصف تون، وهو ما يميّزه عن البياتي.")]},
+{name:"الحجاز",hint:"شوق وتأثر",v:[
+ v("حجاز الأوج",[4,6,12,14,18,21,24,28],["Mi♭","Fa♯","Si ½♭"],[["حجاز",0,3],["راست",3,7]],"سُمّي بالأوج لظهور درجة Si ½♭."),
+ v("حجاز العجم",[4,6,12,14,18,20,24,28],["Mi♭","Fa♯","Si♭"],[["حجاز",0,3],["نهاوند",3,7]],"سُمّي بالعجم لظهور درجة Si♭.")]},
+{name:"العجم",hint:"قوة وبهجة",v:[
+ v("عجم عشيران",[-4,0,4,6,10,14,18,20],["Si♭","Mi♭"],[["عجم",0,4],["عجم",4,7]],"يقابل سلّم Si♭ الكبير في الموسيقى الغربية.")]},
+{name:"السيكاه",hint:"طرب وخشوع",v:[
+ v("السيكاه الأصلية",[7,10,14,18,21,24,28,31],["Mi ½♭","Si ½♭"],[["سيكاه",0,2],["راست",2,5],["سيكاه",4,6]],"ارتكازها على درجة فيها ربع تون."),
+ v("الهزام",[7,10,14,16,22,24,28,31],["Mi ½♭","La♭","(Si طبيعية)"],[["سيكاه",0,2],["حجاز",2,5],["راست",5,7]],"من عائلة السيكاه، ويميّزه جنس الحجاز على Sol.")]},
+{name:"الصبا",hint:"حزن عميق",v:[
+ v("الصبا",[4,7,10,12,18,20,24,26,32,34],["Mi ½♭","Sol♭","Si♭","Ré♭ (في الجواب)"],[["صبا",0,3],["حجاز",2,6],["حجاز",6,9]],"لا يكتمل سلّمه على الديوان: جواب Ré فيه منخفض بنصف تون (Ré♭).",{jw:7,nm:{12:"Sol♭"}})]}
+];
+
+const COL=["#1f5a4a","#a4653a","#4d6f8f"];
+const iso=t=>t.replace(/(Do|Ré|Mi|Fa|Sol|La|Si)( ½)?[♭♯]?/g,'<bdi dir="ltr">$&</bdi>');
+const DIST={2:"½",3:"¾",4:"1",6:"1½"};
+// العزل الاتجاهي يحفظ ترتيب الأسماء اللاتينية داخل النص العربي
+const noteName=(x,q)=>"\u2066"+((x.nm&&x.nm[q])||N[q])+"\u2069";
+let mi=0,vi=0,timers=[],ctx;
+
+function diagram(x){
+  const n=x.p.length,W=Math.max(720,n*84),step=(W-100)/(n-1),min=x.p[0],max=x.p[n-1];
+  const X=i=>W-50-i*step, Y=q=>250-(q-min)/(max-min)*190, jw=x.jw??7;
+  const H=330+x.j.length*34;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="المسار الصوتي: ${x.name}">`;
+  s+=`<line x1="20" x2="${W-20}" y1="${Y(min)}" y2="${Y(min)}" stroke="#b8975a" stroke-dasharray="3 6"/>`;
+  s+=`<polyline fill="none" stroke="#b8975a" stroke-width="3" points="${x.p.map((q,i)=>X(i)+","+Y(q)).join(" ")}"/>`;
+  x.p.forEach((q,i)=>{
+    if(i){const d=q-x.p[i-1];s+=`<text x="${(X(i)+X(i-1))/2}" y="${(Y(q)+Y(x.p[i-1]))/2+24}" text-anchor="middle" font-size="14" font-weight="700" fill="#a4653a">${DIST[d]}</text>`}
+    const root=i===0,top=i===jw;
+    if(root||top){
+      s+=`<circle cx="${X(i)}" cy="${Y(q)}" r="19" fill="none" stroke="${root?"#b8975a":"#123d33"}" stroke-width="2.5"/>`;
+      s+=`<text x="${X(i)}" y="${Y(q)-28}" text-anchor="middle" font-size="14" font-weight="700" fill="#123d33">${root?"القرار · الارتكاز":"الجواب"}</text>`;
+    }
+    s+=`<circle class="n" data-i="${i}" cx="${X(i)}" cy="${Y(q)}" r="11" fill="${root?"#b8975a":"#123d33"}"/>`;
+    s+=`<text x="${X(i)}" y="286" text-anchor="middle" font-size="14" fill="#22302b">${noteName(x,q)}</text>`;
+  });
+  x.j.forEach(([nm,a,b],k)=>{
+    const y=332+k*34,l=X(b),r=X(a);
+    s+=`<path d="M${r} ${y-8}V${y}H${l}V${y-8}" fill="none" stroke="${COL[k]}" stroke-width="2.5"/>`;
+    s+=`<text x="${(l+r)/2}" y="${y+18}" text-anchor="middle" font-size="14" font-weight="700" direction="rtl" fill="${COL[k]}">جنس ${nm} على ${noteName(x,x.p[a])}</text>`;
+  });
+  return s+"</svg>";
+}
+
+function render(){
+  stop();
+  const m=M[mi],x=m.v[vi];
+  [...tabs.children].forEach((b,i)=>b.setAttribute("aria-selected",i===mi));
+  const root=x.p[0];
+  panel.innerHTML=`
+  <h2>${x.name}</h2>
+  ${m.v.length>1?`<div class="variants">${m.v.map((y,i)=>`<button class="var" data-v="${i}" aria-pressed="${i===vi}">${y.name}</button>`).join("")}</div>`:""}
+  <div class="facts">
+    <div class="box"><h3>درجة الارتكاز</h3><span class="chip">${noteName(x,root)}</span>
+      <h3 style="margin-top:10px">العوارض</h3>${x.acc.map(a=>`<span class="chip">${iso(a)}</span>`).join("")}</div>
+    <div class="box"><h3>الأجناس</h3>${x.j.map(([nm,a],k)=>`<div class="jins"><small>${k===0?"الجنس الأصلي":x.j.length>2?"الجنس الفرعي "+(k===1?"الأول":"الثاني"):"الجنس الفرعي"}</small><b>${nm}</b> — ارتكازه: ${noteName(x,x.p[a])}</div>`).join("")}</div>
+  </div>
+  <h3>المسار الصوتي</h3>
+  <div class="scroll">${diagram(x)}</div>
+  <p class="hint">يُقرأ من اليمين (القرار) إلى اليسار صعوداً · الأرقام بوحدة التون · اسحب أفقياً على الشاشات الصغيرة</p>
+  <button class="play" id="play">▶ استمع إلى السلّم</button>
+  <h3>السلّم والمسافات</h3>
+  <div class="tablewrap"><table><tr><th>من درجة</th><th>إلى درجة</th><th>المسافة</th></tr>
+  ${x.p.slice(1).map((q,i)=>`<tr><td>${noteName(x,x.p[i])}</td><td>${noteName(x,q)}</td><td><bdi dir="ltr">${DIST[q-x.p[i]]}</bdi> تون</td></tr>`).join("")}</table></div>
+  <p class="note">💡 ${iso(x.note)}</p>`;
+  panel.querySelectorAll(".var").forEach(b=>b.onclick=()=>{vi=+b.dataset.v;render()});
+  document.getElementById("play").onclick=()=>play(x);
+}
+
+function stop(){timers.forEach(clearTimeout);timers=[];if(ctx){ctx.close();ctx=null}}
+
+function play(x){
+  stop();
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  ctx=new AC();
+  const seq=[...x.p.keys()],all=seq.concat(seq.slice(0,-1).reverse());
+  all.forEach((i,k)=>{
+    const t=ctx.currentTime+k*.55,o=ctx.createOscillator(),g=ctx.createGain();
+    o.type="triangle";o.frequency.value=261.63*Math.pow(2,x.p[i]/24);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.25,t+.04);g.gain.exponentialRampToValueAtTime(.001,t+.52);
+    o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.54);
+    timers.push(setTimeout(()=>panel.querySelectorAll("circle.n").forEach(c=>c.classList.toggle("on",+c.dataset.i===i)),k*550));
+  });
+  timers.push(setTimeout(()=>panel.querySelectorAll("circle.n").forEach(c=>c.classList.remove("on")),all.length*550));
+}
+
+const tabs=document.getElementById("tabs"),panel=document.getElementById("panel");
+M.forEach((m,i)=>{
+  const b=document.createElement("button");
+  b.className="tab";b.setAttribute("role","tab");
+  b.innerHTML=`<b>${m.name}</b><small>${m.hint}</small>`;
+  b.onclick=()=>{mi=i;vi=0;render()};
+  tabs.appendChild(b);
+});
+render();
+</script>
+</body>
+</html>
+
+</body></html>
